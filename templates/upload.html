@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Upload SQL — SQLight{% endblock %}
+{% block content %}
+<h2>Upload SQL Files for <span class="highlight">{{ folder.name }}</span></h2>
+<form method="post" enctype="multipart/form-data" class="row g-3 mb-4">
+    <div class="col-sm-5">
+        <input class="form-control" type="file" name="sql_file" required>
+    </div>
+    <div class="col-sm-3">
+        <select name="filetype" class="form-select" required>
+            <option value="">Select type...</option>
+            <option value="schema">Schema (Table Definitions)</option>
+            <option value="data">Data (INSERTs)</option>
+        </select>
+    </div>
+    <div class="col-sm-2">
+        <button class="btn btn-primary w-100" type="submit">Upload</button>
+    </div>
+</form>
+<ul class="list-group mb-3">
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        Schema file:
+        {% if schema %}
+        <span>{{ schema.filename }}
+            <a href="{{ url_for('view_schema_folder', folder_id=folder.id) }}"
+                class="btn btn-sm btn-outline-info ms-2">View</a>
+        </span>
+        {% else %}
+        <span class="text-muted">None uploaded.</span>
+        {% endif %}
+    </li>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        Data file:
+        {% if data %}
+        <span>{{ data.filename }}</span>
+        {% else %}
+        <span class="text-muted">None uploaded.</span>
+        {% endif %}
+    </li>
+</ul>
+<a href="{{ url_for('view_folder', folder_id=folder.id) }}" class="btn btn-secondary mt-3">&larr; Back to File</a>
+{% endblock %}

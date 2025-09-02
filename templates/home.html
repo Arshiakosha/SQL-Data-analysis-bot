@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Welcome to SQLight — Kosha Solutions{% endblock %}
+{% block content %}
+<div class="text-center mt-5 mb-4">
+    <h1 class="mb-2">SQLight: Your Smart Online Database Assistant</h1>
+    <div class="slogan">"From SQL to Sense — Instantly."</div>
+</div>
+<div class="sqlight-desc mb-4">
+    <b>SQLight</b> is an intelligent online platform that transforms raw SQL files into actionable insights. Upload your
+    SQL schema or data files, and instantly explore, sort, and analyze your data through an intuitive interface. Whether
+    you're a developer, analyst, or business owner, SQLight helps you make sense of your data—no complex queries
+    required.
+    <ul class="mt-3 mb-1" style="margin-left:1.5em;">
+        <li>✅ Upload <b>.sql</b> files directly (schema or data)</li>
+        <li>✅ Automatically parse and visualize database tables</li>
+        <li>✅ Sort, filter, and extract insights from data</li>
+        <li>✅ Export cleaned datasets or reports in various formats</li>
+    </ul>
+</div>
+<div class="mission-block">
+    <b>🌍 Mission Statement</b><br>
+    Our mission is to democratize data accessibility by bridging the gap between raw SQL files and meaningful insights.
+    We empower users to interact with their databases effortlessly—without needing to write a single line of code.
+</div>
+<div class="text-center">
+    {% if session.user_id %}
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+    {% else %}
+    <a href="{{ url_for('login') }}" class="btn btn-success btn-lg">Login</a>
+    <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg ms-2">Register</a>
+    {% endif %}
+</div>
+{% endblock %}

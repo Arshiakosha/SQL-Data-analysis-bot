@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SQLight{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Your Files</h2>
+  <a href="{{ url_for('create_folder') }}" class="btn btn-primary">Create New File</a>
+</div>
+<ul class="list-group mb-5">
+  {% for folder in folders %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <span>
+      <a href="{{ url_for('view_folder', folder_id=folder.id) }}" class="fw-bold">{{ folder.name }}</a>
+      {% if folder.description %}
+      <br><span class="text-muted" style="font-size:0.98em;">{{ folder.description }}</span>
+      {% endif %}
+    </span>
+    <span>
+      <a href="{{ url_for('view_folder', folder_id=folder.id) }}" class="btn btn-outline-secondary btn-sm me-2">Open</a>
+      <form action="{{ url_for('delete_folder', folder_id=folder.id) }}" method="post" style="display:inline;"
+        onsubmit="return confirm('Are you sure you want to delete this folder and all its files?');">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+      </form>
+    </span>
+  </li>
+  {% else %}
+  <li class="list-group-item text-muted">No files yet. Create one!</li>
+  {% endfor %}
+</ul>
+<div class="text-center">
+  <small class="text-muted">Need help? <a href="{{ url_for('contact') }}">Contact support</a></small>
+</div>
+{% endblock %}

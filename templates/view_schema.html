@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}View Schema — SQLight{% endblock %}
+{% block content %}
+<h2>Schema Definition: <span class="highlight">{{ folder.name }}</span></h2>
+{% if schema %}
+<div class="card mb-4">
+    <div class="card-header bg-warning text-dark">
+        {{ schema.filename }}
+    </div>
+    <div class="card-body">
+        <pre
+            style="white-space:pre-wrap; background:#f7f7f7; border-radius:6px; padding:1em;">{{ schema.content }}</pre>
+    </div>
+</div>
+<div class="card">
+    <div class="card-header bg-info text-dark">
+        <strong>Detected Tables &amp; Columns</strong>
+    </div>
+    <div class="card-body">
+        {% if structure %}
+        <ul>
+            {% for table, columns in structure.items() %}
+            <li>
+                <strong>{{ table }}</strong>
+                <ul>
+                    {% for col in columns %}
+                    <li>{{ col }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <span class="text-danger">No tables found in schema.</span>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<div class="alert alert-danger">No schema uploaded for this file.</div>
+{% endif %}
+<a href="{{ url_for('view_folder', folder_id=folder.id) }}" class="btn btn-secondary mt-4">&larr; Back to File</a>
+{% endblock %}

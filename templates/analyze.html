@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Analyze — SQLight{% endblock %}
+{% block content %}
+<h2>Combined Data Analysis: <span class="highlight">{{ folder.name }}</span></h2>
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% elif tabledata %}
+{% for table, tdata in tabledata.items() %}
+<h4 class="mt-4">{{ table }}</h4>
+<div class="mb-3">
+    <input class="form-control form-control-sm mb-2" type="text" placeholder="Search in table..."
+        onkeyup="searchTable(this, '{{ table }}')">
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm" id="tbl_{{ table }}">
+            <thead>
+                <tr>
+                    {% for col in tdata.columns %}
+                    <th onclick="sortTable('{{ table }}', '{{ loop.index0 }}')" style="cursor:pointer">{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in tdata.inserts %}
+                <tr>
+                    {% for col in row %}
+                    <td>{{ col }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="alert alert-warning">No data to analyze. Upload schema and data, then click Analyze.</div>
+{% endif %}
+<a href="{{ url_for('view_folder', folder_id=folder.id) }}" class="btn btn-outline-secondary mt-2">&larr; Back to
+    File</a>
+{% endblock %}
+{% block scripts %}
+<script>
+    function searchTable(input, tablename) {
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById('tbl_' + tablename);
+        var trs = table.getElementsByTagName('tr');
+        for (var i = 1; i < trs.length; i++) {
+            var tds = trs[i].getElementsByTagName('td');
+            var rowText = '';
+            for (var j = 0; j < tds.length; j++) {
+                rowText += tds[j].textContent.toLowerCase() + ' ';
+            }
+            trs[i].style.display = rowText.indexOf(filter) > -1 ? '' : 'none';
+        }
+    }
+    function sortTable(tablename, colIdx) {
+        var table = document.getElementById('tbl_' + tablename);
+        var rows = Array.from(table.tBodies[0].rows);
+        var dir = table.getAttribute('data-sortdir') === 'desc' ? 'asc' : 'desc';
+        rows.sort(function (a, b) {
+            var valA = a.cells[colIdx].innerText;
+            var valB = b.cells[colIdx].innerText;
+            return dir === 'asc'
+                ? valA.localeCompare(valB, undefined, { numeric: true })
+                : valB.localeCompare(valA, undefined, { numeric: true });
+        });
+        for (var i = 0; i < rows.length; i++) table.tBodies[0].appendChild(rows[i]);
+        table.setAttribute('data-sortdir', dir);
+    }
+</script>
+{% endblock %}

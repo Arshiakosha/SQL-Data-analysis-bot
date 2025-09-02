@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create File — SQLight{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-7">
+        <h2 class="mb-3">Create New File</h2>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">File Name</label>
+                <input name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description <span class="text-muted"
+                        style="font-size:0.95em;">(optional)</span></label>
+                <textarea name="description" class="form-control"></textarea>
+            </div>
+            <button class="btn btn-success" type="submit">Create</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

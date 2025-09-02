@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact Support — Kosha Solutions{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-7">
+        <h2 class="mb-4">Contact Support</h2>
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="mb-2">CEO: <span class="highlight">Arshia Kosha</span></h4>
+                <p>
+                    <strong>About Me:</strong><br>
+                    I am a Business Technology Management (BTM) student with specialized expertise in SQL and innovative
+                    data solutions. My passion lies in leveraging data as a powerful tool for insightful decision-making
+                    and advanced data analysis. I am committed to empowering organizations and individuals to unlock the
+                    full potential of their data, transforming raw information into actionable business intelligence.
+                </p>
+                <p>
+                    <strong>Contact:</strong><br>
+                    <span><b>Phone:</b> <a href="tel:6475314240">647-531-4240</a></span><br>
+                    <span><b>Email:</b> <a href="mailto:arshiakosha@hotmail.com">arshiakosha@hotmail.com</a></span>
+                </p>
+            </div>
+        </div>
+        <div>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">&larr; Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
